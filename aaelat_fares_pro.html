@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10264a">
+<title>عائلة فارس | مخطط ميزانية البيت</title>
+<style>
+:root{--navy:#10264a;--blue:#2864dc;--cyan:#eaf2ff;--bg:#f3f6fb;--card:#fff;--text:#17243b;--muted:#718096;--line:#e6ebf2;--green:#15966b;--red:#d94c59;--amber:#d18a18;--shadow:0 8px 28px #13294b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.hero{background:radial-gradient(circle at 85% 0,#3978e5 0,transparent 38%),linear-gradient(130deg,#10264a,#183e78);color:white;padding:25px 18px 43px}.wrap{max-width:1120px;margin:auto;padding:0 16px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:850;letter-spacing:.1px}.tagline{font-size:13px;color:#d6e5ff;margin-top:6px}.monthpill{border:1px solid #ffffff55;background:#ffffff15;border-radius:14px;padding:9px 12px;font-size:12px;white-space:nowrap}
+main{margin-top:-22px;padding-bottom:35px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:8px;letter-spacing:-.5px}.stat em{display:block;font-size:11px;color:var(--muted);font-style:normal;margin-top:4px}
+.section{margin-top:15px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}h2{font-size:17px;margin:0}.eyebrow{font-size:11px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864dc14}
+.btn{padding:11px 15px;border-radius:11px;background:var(--blue);color:white;font-weight:750}.btn.light{background:var(--cyan);color:var(--blue)}.btn.ghost{background:#f3f5f9;color:#43516a}.btn.danger{background:#fff0f1;color:var(--red);padding:7px 10px;font-size:12px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.note{font-size:12px;color:var(--muted);background:#f7f9fc;border-radius:11px;padding:11px;line-height:1.8;margin-top:12px}
+.rows{display:flex;flex-direction:column}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border-bottom:0}.rowitem b{font-size:13px}.rowitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.money{font-size:13px;font-weight:800;white-space:nowrap}
+.track{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden;margin-top:8px}.track span{display:block;height:100%;background:var(--green);border-radius:20px;transition:width .2s}.track span.over{background:var(--red)}
+.weekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.week{border:1px solid #e3eaf6;background:#f8faff;border-radius:13px;padding:12px}.week b{font-size:12px}.week strong{display:block;color:var(--blue);font-size:17px;margin:7px 0 3px}.week small{font-size:10px;color:var(--muted)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:11px;background:#f1f4f9;color:#56647a;border-radius:30px;padding:6px 9px}
+.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:650}.empty{text-align:center;color:var(--muted);padding:22px}
+.shoppingitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.shoppingitem:last-child{border:0}.shoppingitem label{display:flex;align-items:center;gap:8px;font-size:13px}.shoppingitem input{accent-color:var(--blue)}.checked{text-decoration:line-through;color:#9aa4b2}
+.breakdown{display:grid;gap:12px}.breakrow{display:grid;grid-template-columns:105px 1fr 80px;align-items:center;gap:8px;font-size:12px}.breakrow .track{margin:0}.breakrow strong{text-align:left;font-size:11px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tip{padding:12px;border:1px solid var(--line);border-radius:13px}.tip b{font-size:12px}.tip p{font-size:11px;color:var(--muted);line-height:1.7;margin:5px 0 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#142b50;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:var(--shadow);display:none;z-index:5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.weekgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.brand{font-size:21px}.monthpill{font-size:10px;padding:8px}.stat strong{font-size:20px}.fields{gap:9px}.card{padding:14px}.breakrow{grid-template-columns:90px 1fr 70px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap head"><div><div class="brand">🏠 عائلة فارس</div><div class="tagline">خطتك الذكية لتنظيم البيت والتوفير لمدة 30 يوم</div></div><div class="monthpill" id="monthLabel"></div></div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="card stat"><small>الدخل الشهري</small><strong id="sIncome">0 ج.م</strong><em>إجمالي الدخل المتاح</em></div>
+ <div class="card stat"><small>الالتزامات الثابتة</small><strong id="sFixed">0 ج.م</strong><em>الإيجار والفواتير وغيرها</em></div>
+ <div class="card stat"><small>مصروفات البيت</small><strong id="sSpent">0 ج.م</strong><em>المسجل خلال الشهر</em></div>
+ <div class="card stat"><small>المتبقي للبيت</small><strong id="sRemaining">0 ج.م</strong><em>من ميزانية المعيشة</em></div>
+</section>
+
+<section class="section cols">
+ <div class="card">
+  <div class="cardhead"><h2>⚙️ إعداد الميزانية</h2><span class="eyebrow">ابدأ من هنا</span></div>
+  <div class="fields">
+   <div class="field"><label>الدخل الشهري (ج.م)</label><input id="income" type="number" min="0" placeholder="مثال 25000"></div>
+   <div class="field"><label>إيجار الشقة (ج.م)</label><input id="rent" type="number" min="0" placeholder="قيمة الإيجار"></div>
+   <div class="field"><label>كهرباء + مياه + غاز</label><input id="utilities" type="number" min="0" placeholder="الفواتير"></div>
+   <div class="field"><label>إنترنت + موبايلات</label><input id="communications" type="number" min="0" placeholder="الاتصالات"></div>
+   <div class="field"><label>التزامات ثابتة أخرى</label><input id="fixedOther" type="number" min="0" placeholder="أقساط أو مدارس..."></div>
+   <div class="field"><label>هدف التوفير الشهري</label><input id="savingGoal" type="number" min="0" placeholder="المبلغ المراد توفيره"></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="saveBudget()">احفظ واحسب الخطة</button><button class="btn ghost" onclick="clearMonth()">شهر جديد / مسح الكل</button></div>
+  <div class="note">الموقع يخصم الإيجار والالتزامات أولًا، ثم يحسب المبلغ المتاح للأكل واحتياجات البيت والمواصلات والطوارئ.</div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><h2>💰 توزيع الفلوس</h2><span class="eyebrow">توزيع مقترح قابل للتعديل</span></div>
+  <div class="rows" id="fixedRows"></div>
+  <div class="rowitem"><div><b>المتاح لمعيشة البيت</b><small>بعد الالتزامات وهدف التوفير</small></div><span class="money" id="homeBudget">0 ج.م</span></div>
+  <div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:12px"><b>استهلاك ميزانية المعيشة</b><b id="spentPercent">0%</b></div><div class="track"><span id="spentBar"></span></div></div>
+  <div class="note" id="budgetMessage">أدخل بيانات الشهر عشان تظهر الخطة المقترحة.</div>
+ </div>
+</section>
+
+<section class="section card">
+ <div class="cardhead"><h2>🗓️ خطة الـ 30 يوم</h2><span class="eyebrow">ميزانية كل أسبوع</span></div>
+ <div class="weekgrid" id="weekPlan"></div>
+ <div class="note">التقسيم الافتراضي: 25% لكل أسبوع. الأسبوع الرابع يغطي الأيام المتبقية. تقدر تراجع الصرف أسبوعيًا وتقلل مخصص الأسبوع التالي لو احتجت.</div>
+</section>
+
+<section class="section cols">
+ <div class="card">
+  <div class="cardhead"><h2>➕ سجّل مصروف</h2><span class="eyebrow">كل عملية بتتحفظ</span></div>
+  <div class="fields">
+   <div class="field"><label>اسم المصروف</label><input id="expenseName" placeholder="مثال: مشتريات سوبر ماركت"></div>
+   <div class="field"><label>المبلغ (ج.م)</label><input id="expenseAmount" type="number" min="0" placeholder="0"></div>
+   <div class="field"><label>التصنيف</label><select id="expenseCategory"><option>أكل وشرب</option><option>منظفات واحتياجات البيت</option><option>مواصلات</option><option>صحة ودواء</option><option>تعليم</option><option>ترفيه</option><option>طوارئ</option><option>أخرى</option></select></div>
+   <div class="field"><label>التاريخ</label><input id="expenseDate" type="date"></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="addExpense()">إضافة للسجل</button></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><h2>🛒 قائمة مشتريات</h2><span class="eyebrow">تابع اللي ناقص البيت</span></div>
+  <div class="fields">
+   <div class="field"><label>اسم المنتج</label><input id="itemName" placeholder="مثال: أرز"></div>
+   <div class="field"><label>الكمية</label><input id="itemQty" placeholder="مثال: 2 كيلو"></div>
+   <div class="field"><label>السعر المتوقع</label><input id="itemPrice" type="number" min="0" placeholder="0"></div>
+  </div>
+  <div class="btnrow"><button class="btn" onclick="addItem()">أضف للقائمة</button></div>
+  <div id="shoppingList" style="margin-top:8px"></div>
+  <div class="rowitem"><b>إجمالي أسعار القائمة</b><span class="money" id="shoppingTotal">0 ج.م</span></div>
+ </div>
+</section>
+
+<section class="section cols">
+ <div class="card">
+  <div class="cardhead"><h2>📊 المصاريف حسب النوع</h2><span class="eyebrow">من المصروفات المسجلة</span></div>
+  <div class="breakdown" id="categoryBreakdown"><div class="empty">سجّل مصاريفك عشان يظهر التحليل.</div></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><h2>📒 ملخص الشهر</h2></div>
+  <div class="rows">
+   <div class="rowitem"><div><b>إجمالي الدخل</b></div><span class="money" id="sumIncome">0 ج.م</span></div>
+   <div class="rowitem"><div><b>الإيجار والفواتير والالتزامات</b></div><span class="money" id="sumBills">0 ج.م</span></div>
+   <div class="rowitem"><div><b>هدف التوفير</b></div><span class="money" id="sumSaving">0 ج.م</span></div>
+   <div class="rowitem"><div><b>المصروف الفعلي</b></div><span class="money" id="sumSpent">0 ج.م</span></div>
+   <div class="rowitem"><div><b>المتبقي بعد كل شيء</b></div><span class="money" id="sumFinal">0 ج.م</span></div>
+  </div>
+  <div class="note">الأرقام تقديرية حسب البيانات اللي بتدخلها. الموقع لا يجلب أسعار السوق تلقائيًا؛ حدّث أسعار مشترياتك بنفسك.</div>
+ </div>
+</section>
+
+<section class="section card">
+ <div class="cardhead"><h2>🧠 نصائح عائلة فارس</h2></div>
+ <div class="tips">
+  <div class="tip"><b>1. الإيجار أولًا</b><p>اعتبر الإيجار والفواتير مبالغ محجوزة، وما تدخلهاش ضمن فلوس التسوق اليومية.</p></div>
+  <div class="tip"><b>2. قسّم التسوق</b><p>اعمل قائمة أسبوعية، وقارن السعر المتوقع بالسعر الفعلي قبل ما تشتري.</p></div>
+  <div class="tip"><b>3. راجع الخطة</b><p>في نهاية كل أسبوع راجع المصروف، وعدّل ميزانية الأسبوع التالي لو حصلت زيادة.</p></div>
+ </div>
+</section>
+<footer>عائلة فارس © — بياناتك محفوظة على نفس المتصفح والجهاز.</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>(Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const blank=()=>({budget:{income:0,rent:0,utilities:0,communications:0,fixedOther:0,savingGoal:0},expenses:[],items:[]});
+let state=blank();try{let saved=JSON.parse(localStorage.getItem('farsFamilyBudgetV2'));if(saved)state={...blank(),...saved,budget:{...blank().budget,...saved.budget}};}catch(e){}
+function notify(msg){let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',2300)}
+function persist(){localStorage.setItem('farsFamilyBudgetV2',JSON.stringify(state))}
+function n(id){return Math.max(0,Number($(id).value)||0)}
+function load(){Object.keys(state.budget).forEach(k=>$(k).value=state.budget[k]||'')}
+function calc(){let b=state.budget,fixed=b.rent+b.utilities+b.communications+b.fixedOther,available=b.income-fixed,home=Math.max(0,available-b.savingGoal),spent=state.expenses.reduce((a,e)=>a+e.amount,0),itemsTotal=state.items.reduce((a,x)=>a+x.price,0);return{b,fixed,available,home,spent,left:home-spent,final:b.income-fixed-b.savingGoal-spent,itemsTotal}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let c=calc();$('sIncome').textContent=fmt(c.b.income);$('sFixed').textContent=fmt(c.fixed);$('sSpent').textContent=fmt(c.spent);$('sRemaining').textContent=fmt(c.left);$('homeBudget').textContent=fmt(c.home);
+$('fixedRows').innerHTML=[['الإيجار',c.b.rent],['الفواتير',c.b.utilities],['الاتصالات',c.b.communications],['التزامات أخرى',c.b.fixedOther],['التوفير المستهدف',c.b.savingGoal]].map(([k,v])=>`<div class="rowitem"><div><b>${k}</b></div><span class="money">${fmt(v)}</span></div>`).join('');
+let pct=c.home?Math.min(100,c.spent/c.home*100):0;$('spentPercent').textContent=Math.round(pct)+'%';$('spentBar').style.width=pct+'%';$('spentBar').classList.toggle('over',c.left<0);
+$('budgetMessage').textContent=c.b.income===0?'أدخل الدخل والالتزامات عشان نحسب ميزانية البيت.':c.available<0?'تنبيه: الالتزامات الثابتة أكبر من الدخل. راجع الأرقام أو قلل الالتزامات إن أمكن.':c.left<0?'تنبيه: المصروفات تجاوزت مخصص المعيشة. راجع المشتريات المتبقية.':`متوسط المبلغ المتاح يوميًا حوالي ${fmt(c.home/30)}. ده متوسط إرشادي مش حد إلزامي.`;
+let parts=[.25,.25,.25,.25],days=['الأيام 1–7','الأيام 8–14','الأيام 15–21','الأيام 22–30'];$('weekPlan').innerHTML=parts.map((p,i)=>`<div class="week"><b>الأسبوع ${['الأول','الثاني','الثالث','الرابع'][i]}</b><strong>${fmt(c.home*p)}</strong><small>${days[i]} · ${i===3?'9 أيام':'7 أيام'}</small></div>`).join('');
+$('expenseRows');
+$('shoppingList').innerHTML=state.items.length?state.items.map((x,i)=>`<div class="shoppingitem"><label><input type="checkbox" ${x.done?'checked':''} onchange="toggleItem(${i},this.checked)"><span class="${x.done?'checked':''}">${safe(x.name)} <small class="muted">${safe(x.qty)}</small></span></label><span class="money">${fmt(x.price)} <button class="btn danger" onclick="delItem(${i})">×</button></span></div>`).join(''):'<div class="empty">القائمة لسه فاضية.</div>';$('shoppingTotal').textContent=fmt(c.itemsTotal);
+let cats={};state.expenses.forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amount);let sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);$('categoryBreakdown').innerHTML=sorted.length?sorted.map(([k,v])=>`<div class="breakrow"><span>${safe(k)}</span><div class="track"><span style="width:${c.spent?100*v/c.spent:0}%"></span></div><strong>${fmt(v)}</strong></div>`).join(''):'<div class="empty">سجّل مصاريفك عشان يظهر التحليل.</div>';
+$('sumIncome').textContent=fmt(c.b.income);$('sumBills').textContent=fmt(c.fixed);$('sumSaving').textContent=fmt(c.b.savingGoal);$('sumSpent').textContent=fmt(c.spent);$('sumFinal').textContent=fmt(c.final);
+let rows=$('expenseRows');if(rows)rows.innerHTML=state.expenses.length?state.expenses.slice().reverse().map((e,j)=>`<tr><td>${safe(e.date)}</td><td>${safe(e.name)}</td><td>${safe(e.category)}</td><td>${fmt(e.amount)}</td><td><button class="btn danger" onclick="delExpense(${state.expenses.length-1-j})">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا توجد مصروفات مسجلة حتى الآن.</td></tr>';
+}
+function saveBudget(){state.budget={income:n('income'),rent:n('rent'),utilities:n('utilities'),communications:n('communications'),fixedOther:n('fixedOther'),savingGoal:n('savingGoal')};persist();render();notify('تم حفظ الميزانية وتحديث الخطة')}
+function addExpense(){let name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value),date=$('expenseDate').value;if(!name||!Number.isFinite(amount)||amount<=0||!date){notify('اكتب اسم المصروف والمبلغ والتاريخ بشكل صحيح');return}state.expenses.push({name,amount,date,category:$('expenseCategory').value});$('expenseName').value='';$('expenseAmount').value='';persist();render();notify('تم تسجيل المصروف')}
+function delExpense(i){state.expenses.splice(i,1);persist();render();notify('تم حذف المصروف')}
+function addItem(){let name=$('itemName').value.trim(),qty=$('itemQty').value.trim(),price=Number($('itemPrice').value)||0;if(!name){notify('اكتب اسم المنتج الأول');return}state.items.push({name,qty,price,done:false});$('itemName').value='';$('itemQty').value='';$('itemPrice').value='';persist();render();notify('اتضاف المنتج للقائمة')}
+function toggleItem(i,v){state.items[i].done=v;persist();render()}
+function delItem(i){state.items.splice(i,1);persist();render()}
+function clearMonth(){if(!confirm('هتمسح الميزانية والمصاريف وقائمة المشتريات من هذا الجهاز. متأكد؟'))return;state=blank();persist();load();render();notify('تم بدء ميزانية جديدة')}
+$('monthLabel').textContent=new Date().toLocaleDateString('ar-EG',{month:'long',year:'numeric'});$('expenseDate').value=new Date().toISOString().slice(0,10);load();render();
+</script>
+</body></html>
